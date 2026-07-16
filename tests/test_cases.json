@@ -1,0 +1,173 @@
+{
+  "tool_tests": [
+    {
+      "name": "list_files 列出 Deneb 專案檔案",
+      "tool": "list_files",
+      "args": {"project": "Deneb"},
+      "expect_min_results": 1,
+      "expect_in_output": ["Deneb"]
+    },
+    {
+      "name": "list_files 列出所有專案",
+      "tool": "list_files",
+      "args": {},
+      "expect_in_output": ["Deneb", "Hibiscus", "Larnaca"]
+    },
+    {
+      "name": "search_filename 找 Risk Management 文件",
+      "tool": "search_filename",
+      "args": {"query": "Risk Management", "project": "Larnaca"},
+      "expect_min_results": 1,
+      "expect_in_output": ["Risk"]
+    },
+    {
+      "name": "search_content 在 Hibiscus2 搜尋 CRS（含 project 過濾）",
+      "tool": "search_content",
+      "args": {"keywords": ["CRS"], "project": "Hibiscus2"},
+      "expect_min_results": 1,
+      "expect_in_output": ["Hibiscus"],
+      "expect_not_in_output": ["Deneb", "Larnaca"]
+    },
+    {
+      "name": "search_content 不加 project 搜尋 CRS",
+      "tool": "search_content",
+      "args": {"keywords": ["CRS"]},
+      "expect_min_results": 1,
+      "expect_in_output": ["CRS"]
+    },
+    {
+      "name": "search_filename 找不到的關鍵字應回傳空",
+      "tool": "search_filename",
+      "args": {"query": "XYZXYZ不存在的檔案名稱"},
+      "expect_min_results": 0,
+      "expect_max_results": 0
+    },
+    {
+      "name": "read_file 全文讀取 Team Roster",
+      "tool": "read_file",
+      "args": {
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Deneb - Documents/12_Team_list/Deneb Bullet Team Roster_PMX updated.xlsx",
+        "keywords": []
+      },
+      "expect_in_output": ["PMX", "Name", "Function"]
+    },
+    {
+      "name": "read_file 關鍵字搜尋命中",
+      "tool": "read_file",
+      "args": {
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Deneb - Documents/12_Team_list/Deneb Bullet Team Roster_PMX updated.xlsx",
+        "keywords": ["Vincent"]
+      },
+      "expect_in_output": ["Vincent"]
+    }
+  ],
+
+  "agent_tests": [
+    {
+      "name": "[等級1] 列出所有專案",
+      "question": "有哪些專案的資料？",
+      "expect_type": "answer",
+      "expect_tools_used": ["list_files"],
+      "expect_in_answer": ["Deneb", "Hibiscus", "Larnaca"]
+    },
+    {
+      "name": "[等級1] 模糊問題應追問",
+      "question": "幫我找資料",
+      "expect_type": "follow_up",
+      "expect_tools_used": [],
+      "expect_in_answer": ["？"]
+    },
+    {
+      "name": "[等級2] Hibiscus2 CRS 相關檔案",
+      "question": "Hibiscus2資料夾中的檔案哪一個是有跟CRS相關的？",
+      "expect_type": "follow_up",
+      "expect_tools_used": ["search_content"],
+      "expect_in_answer": ["Hibiscus"],
+      "note": "多個候選 → 應追問使用者選哪個"
+    },
+    {
+      "name": "[等級2] Larnaca Risk Management 文件",
+      "question": "Larnaca 有沒有 Risk Management 的文件？",
+      "expect_type": "answer",
+      "expect_tools_used": ["search_filename"],
+      "expect_in_answer": ["Risk", "Larnaca"]
+    },
+    {
+      "name": "[回歸] search_filename 找不到應繼續用 search_content",
+      "question": "Hibiscus2 有跟 CRS 的相關資料嗎",
+      "expect_type": "follow_up",
+      "expect_tools_used": ["search_content"],
+      "expect_not_in_answer": ["找不到任何"],
+      "note": "search_filename 找 CRS 會失敗，必須自動改用 search_content"
+    }
+  ],
+
+  "agent_multi_turn_tests": [
+    {
+      "name": "[多輪] CRS 候選追問後選擇第1個",
+      "note": "第1輪：AI 找到多個候選應追問；第2輪：使用者回答「第1個」應讀取並給出答案",
+      "turns": [
+        {
+          "question": "Hibiscus2資料夾中哪個檔案有跟CRS相關？",
+          "expect_type": "follow_up",
+          "expect_tools_used": ["search_content"],
+          "expect_in_answer": ["？"]
+        },
+        {
+          "question": "第1個",
+          "expect_type": "answer",
+          "expect_tools_used": ["read_file"]
+        }
+      ]
+    },
+    {
+      "name": "[多輪] 模糊問題 → 使用者補充後搜尋",
+      "note": "第1輪：模糊問題，70b 可能列出專案也可能追問，都合理；第2輪：使用者給具體資訊後應搜尋 Deneb",
+      "turns": [
+        {
+          "question": "幫我找資料",
+          "expect_in_answer": []
+        },
+        {
+          "question": "我要找 Deneb 專案的 Team List",
+          "expect_tools_used": ["search_filename"],
+          "expect_in_answer": ["Deneb"]
+        }
+      ]
+    },
+    {
+      "name": "[多輪] 列出專案 → 追問特定專案的 Risk 文件",
+      "note": "第1輪：列出所有專案；第2輪：找 Larnaca Risk，有多個檔案應追問（這是正確行為）",
+      "turns": [
+        {
+          "question": "有哪些專案的資料？",
+          "expect_type": "answer",
+          "expect_tools_used": ["list_files"],
+          "expect_in_answer": ["Deneb", "Larnaca"]
+        },
+        {
+          "question": "Larnaca 的 Risk Management 文件在哪裡？",
+          "expect_tools_used": ["search_filename"],
+          "expect_in_answer": ["Larnaca", "Risk"]
+        }
+      ]
+    },
+    {
+      "name": "[多輪][已知問題] 讀檔後追問細節應從記憶回答",
+      "note": "第2輪問 R&D head 應從第1輪讀過的內容回答，不應重新搜尋。目前 70b 會重新搜尋 → 已知問題，等待修復",
+      "turns": [
+        {
+          "question": "這個檔案在說什麼？路徑是 /var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Deneb - Documents/12_Team_list/Deneb Bullet Team Roster_PMX updated.xlsx",
+          "expect_type": "answer",
+          "expect_tools_used": ["read_file"],
+          "expect_in_answer": ["Primax", "團隊"]
+        },
+        {
+          "question": "裡面的 R&D head 是誰？",
+          "expect_type": "answer",
+          "expect_in_answer": ["Vincent"]
+        }
+      ]
+    }
+  ]
+}

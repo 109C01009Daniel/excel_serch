@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>LangGraph Agent Flow（官方 draw_mermaid 產生）</title>
+  <style>
+    body { font-family: system-ui, "Microsoft JhengHei", sans-serif; margin: 24px; background:#fafafa; }
+    h1 { font-size: 18px; }
+    .note { color:#666; font-size:13px; margin-bottom:16px; }
+    #diagram { background:#fff; border:1px solid #ddd; border-radius:8px; padding:16px; }
+  </style>
+</head>
+<body>
+  <h1>LangGraph Agent Flow</h1>
+  <p class="note">由 <code>get_graph_definition()</code> 的 <code>g.draw_mermaid()</code> 自動產生（lc_agent.py:1169）。實線=固定邊，虛線=條件邊。</p>
+  <div id="diagram">
+    <pre class="mermaid">
+graph TD;
+	__start__([__start__]):::first
+	compress(compress)
+	clarify(clarify)
+	resolve_context(resolve_context)
+	think(think)
+	execute(execute)
+	reflect(reflect)
+	answer(answer)
+	followup(followup)
+	auto_read(auto_read)
+	__end__([__end__]):::last
+	__start__ --> compress;
+	compress --> clarify;
+	clarify -. "end" .-> __end__;
+	clarify -.-> resolve_context;
+	resolve_context -.-> execute;
+	resolve_context -.-> think;
+	think -.-> execute;
+	think -.-> answer;
+	execute --> reflect;
+	reflect -.-> think;
+	reflect -.-> answer;
+	reflect -.-> auto_read;
+	reflect -.-> followup;
+	auto_read -.-> think;
+	auto_read -.-> answer;
+	answer --> __end__;
+	followup --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+    </pre>
+  </div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-04-21T12:07:17.886941",
+  "session_id": "test-larnaca-001",
+  "level": 2,
+  "question": "Larnaca Risk Management 裡面哪些風險是 Closed 狀態？",
+  "result": {
+    "type": "answer",
+    "content": "Larnaca Risk Management 裡面有以下風險被標記為 Closed 狀態：\n\n1. #1085.T: Purchasing Review Checklist (QG0)\n2. Project Justification-for QG0\n3. Comments from Review Committee for SEP:\n4. Comments from Review Committee for PMP to QG1: the 12 MP version (non iR) version should also pass QG1 at the same time as 20MP version\n5. TCR open items to be checked and confirmed before QG1 (see PE-Releases worksheet)\n6. D2022 A-sample test\n\n來源：\n- 檔案：BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm\n  Sheet：Certificate，位置：F144、F145、F146、F147、F148",
+    "sources": [
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG5_Non-IR_IR_20MP_12MP/Q9030.5_previous_QG4_OPL/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm",
+        "sheet": "Certificate",
+        "location": "F144",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG5_Non-IR_IR_20MP_12MP/Q9030.5_previous_QG4_OPL/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm",
+        "sheet": "Certificate",
+        "location": "F145",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG5_Non-IR_IR_20MP_12MP/Q9030.5_previous_QG4_OPL/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0_updated.xlsm",
+        "sheet": "Certificate",
+        "location": "F146",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG4_Non-IR_20MP_12MP/D5220_QG4_PCS_Certificate/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0.xlsm",
+        "sheet": "Certificate",
+        "location": "F144",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG4_Non-IR_20MP_12MP/D5220_QG4_PCS_Certificate/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0.xlsm",
+        "sheet": "Certificate",
+        "location": "F145",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG4_Non-IR_20MP_12MP/D5220_QG4_PCS_Certificate/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4_v6.0.xlsm",
+        "sheet": "Certificate",
+        "location": "F146",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG4_Non-IR_20MP_12MP/D5220_QG4_PCS_Certificate/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4.xlsm",
+        "sheet": "Certificate",
+        "location": "F144",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG4_Non-IR_20MP_12MP/D5220_QG4_PCS_Certificate/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4.xlsm",
+        "sheet": "Certificate",
+        "location": "F145",
+        "value": "Closed"
+      },
+      {
+        "file_name": "BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4.xlsm",
+        "file_path": "/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/Larnaca - Documents/01_Project_Management/1.08_Milestones/QG4_Non-IR_20MP_12MP/D5220_QG4_PCS_Certificate/BTFR-09039-000_FRM_N_EN_PCS_Larnaca_non-IR_20MP_12MP_QG4.xlsm",
+        "sheet": "Certificate",
+        "location": "F146",
+        "value": "Closed"
+      }
+    ],
+    "search_keywords": [
+      "Larnaca Risk Management",
+      "Closed",
+      "風險"
+    ]
+  }
+}

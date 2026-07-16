@@ -1,0 +1,203 @@
+/home/chchting/anaconda3/lib/python3.9/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+========================================================================
+跑題庫：02_OPL
+========================================================================
+  [02_OPL] Q1 ans=— ret=✅ tools=['search_filename']
+      A: 找到 1 個檔案。  檔案名稱： 1. [Hibiscus2] Hibiscus 2_OPL.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+/home/chchting/anaconda3/lib/python3.9/site-packages/openpyxl/worksheet/_reader.py:312: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+  [02_OPL] SEL ans=— ret=✅ tools=['read_excel_full']
+      A: 找到1個檔案。  檔案名稱： 1. Hibiscus 2_OPL.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+  [02_OPL] Q2 ans=❌ ret=❌ tools=['search_filename']
+      A: 找到 5 個檔案。  以下是檔案列表：  1. [Hibiscus2] Hibiscus 2_key_part_list_20251008.xlsx 2. [Hibiscus2] BS_HI_Outdoor_Tooling_List_251203.xlsx 3. [Hibiscus2] BS_HI_
+  [02_OPL] Q3 ans=❌ ret=✅ tools=['read_file']
+      A: 根據提供的資料，檔案 Hibiscus 2_key_part_list_20251008.xlsx 的主題是關於 Hibiscus 2 專案的零件清單（Bill of Materials, BOM）。這份檔案共有 1 個 Sheet，名為「工作表1」，包含 16 列資料。  整體規模與統計：檔案中共
+[compress_node] 觸發壓縮：4 輪 / 9079 字
+[compress_node] 壓縮完成，19 條舊訊息已摘要化
+  [02_OPL] Q4 ans=✅ ret=✅ tools=['read_file']
+      A: OPL_Camera 這個 Sheet 裡，目前狀態是 Open 的項目有 0 項。  資料中未找到 OPL_Camera Sheet 的相關內容。  來源位置：無
+[compress_node] 觸發壓縮：1 輪 / 10499 字
+[compress_node] 壓縮完成，24 條舊訊息已摘要化
+  [02_OPL] Q5 ans=❌ ret=✅ tools=['read_file']
+      A: 根據提供的資料，檔案「Hibiscus 2_key_part_list_20251008.xlsx」的主題是關於 Hibiscus 2 專案的零件清單（Bill of Materials, BOM）。這份檔案共有 1 個 Sheet，名為「工作表1」，包含 16 列資料。  整體規模與統計：檔案中共
+[compress_node] 觸發壓縮：1 輪 / 12271 字
+[compress_node] 壓縮完成，29 條舊訊息已摘要化
+  [02_OPL] Q6 ans=❌ ret=✅ tools=['read_excel_full']
+      A: 根據提供的資料，檔案 Hibiscus 2_key_part_list_20251008.xlsx 的主題是關於 Hibiscus 2 專案的零件清單（Bill of Materials, BOM）。這份檔案共有 1 個 Sheet，名為「工作表1」，包含 17 列資料。  整體規模與統計：檔案中共
+[compress_node] 觸發壓縮：1 輪 / 14388 字
+[compress_node] 壓縮完成，34 條舊訊息已摘要化
+  [02_OPL] Q7 ans=✅ ret=❌ tools=[]
+      A: 您想看的是哪一份 OPL 檔案？請提供檔名或路徑。
+[compress_node] 觸發壓縮：1 輪 / 14813 字
+[compress_node] 壓縮完成，36 條舊訊息已摘要化
+  [02_OPL] Q8 ans=✅ ret=✅ tools=['read_file']
+      A: 目前找不到相關資料，能否補充更多資訊協助搜尋？  例如： • 這份資料在哪個專案（Deneb / Hibiscus2 / Larnaca）？ • 有其他關鍵字可以幫助搜尋嗎？ • 是哪種文件類型（Risk Assessment、BOM、Team List…）？
+[compress_node] 觸發壓縮：1 輪 / 15817 字
+[compress_node] 壓縮完成，41 條舊訊息已摘要化
+  [02_OPL] Q9 ans=❌ ret=✅ tools=['read_file']
+      A: 目前找不到相關資料，能否補充更多資訊協助搜尋？  例如： • 這份資料在哪個專案（Deneb / Hibiscus2 / Larnaca）？ • 有其他關鍵字可以幫助搜尋嗎？ • 是哪種文件類型（Risk Assessment、BOM、Team List…）？
+[compress_node] 觸發壓縮：1 輪 / 16832 字
+[compress_node] 壓縮完成，46 條舊訊息已摘要化
+  [02_OPL] Q10 ans=❌ ret=❌ tools=['search_filename']
+      A: 我在 Hibiscus2 中找到 5 個相關檔案：  1. Hibiscus 2_key_part_list_20251008.xlsx    路徑：/var/www/html/cctai.com/product/excel_bosch/Sharepoint/20260115_sharepoint/
+
+--- 02_OPL ---
+  自動判分答對：0/5 = 0%
+  檢索正確：7/10
+  使用 query_excel 的題數：0
+  人工複核題：['Q4', 'Q7', 'Q8', 'Q9']
+
+========================================================================
+跑題庫：03_Key_Part_List
+========================================================================
+  [03_Key_Part_List] Q1 ans=— ret=✅ tools=['search_filename']
+      A: 有。  找到 5 個檔案： 1. [Hibiscus2] Hibiscus 2_key_part_list_20251008.xlsx 2. [Hibiscus2] BS_HI_Outdoor_Tooling_List_251203.xlsx 3. [Hibiscus2] BS_HI_Indoor_
+  [03_Key_Part_List] SEL ans=— ret=✅ tools=['read_excel_full']
+      A: 這份檔案的主題是 Hibiscus2 專案的關鍵零件清單（Key Part List），用途是記錄和管理專案中使用的關鍵零件。檔案中共有 15 個零件項目，涵蓋了各種電子元件，如感測器、鏡頭、音頻編解碼器等。  整體規模與統計：檔案中共有 15 個零件項目，所有項目都有指定的品牌和零件編號。沒有風險
+  [03_Key_Part_List] Q2 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 這份檔案的主題是 Hibiscus2 專案的關鍵零件清單（Key Part List），用途是記錄和管理專案中使用的關鍵零件。檔案中共有 15 個零件項目，涵蓋了各種電子元件，如感測器、鏡頭、音頻編解碼器等。  整體規模與統計：檔案中共有 15 個零件項目，所有項目都有指定的品牌和零件編號。沒有風險
+[compress_node] 觸發壓縮：3 輪 / 10525 字
+[compress_node] 壓縮完成，15 條舊訊息已摘要化
+  [03_Key_Part_List] Q3 ans=✅ ret=✅ tools=['read_excel_full']
+      A: Sensor 這項用的是 OV 品牌、12M: IMX676 型號。
+[compress_node] 觸發壓縮：1 輪 / 11398 字
+[compress_node] 壓縮完成，20 條舊訊息已摘要化
+  [03_Key_Part_List] Q4 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 根據 Excel 檔案的內容，Lens 的型號目前是 TBD（未確定）。
+[compress_node] 觸發壓縮：1 輪 / 12327 字
+[compress_node] 壓縮完成，25 條舊訊息已摘要化
+  [03_Key_Part_List] Q5 ans=✅ ret=✅ tools=['read_file']
+      A: TI 的品牌有以下幾項：  * Motor driver：DRV8830DRCR * PWM Driver：LP5009RUKR * Ethernet PHY：DP83867IRRGZ * PoE PD chip：TPS2373-4 * IR LED driver：TPS92200D2  來源位置：
+[compress_node] 觸發壓縮：1 輪 / 13693 字
+[compress_node] 壓縮完成，29 條舊訊息已摘要化
+  [03_Key_Part_List] Q6 ans=✅ ret=✅ tools=['read_file']
+      A: TI 零件中，有兩項的 Note 標示為 "Recommend"：  * PoE PD chip：TPS2373-4 * IR LED driver：TPS92200D2  來源位置：Sheet：工作表1，儲存格位置：E16、E17
+[compress_node] 觸發壓縮：1 輪 / 14904 字
+[compress_node] 壓縮完成，33 條舊訊息已摘要化
+  [03_Key_Part_List] Q7 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 這份檔案的主題與用途是 Hibiscus2 專案的關鍵零件列表（Key Part List），用途是記錄和管理專案中使用的各種零件，包括感測器、鏡頭、音頻編解碼器等。檔案中共有 15 項零件資料，包括品牌、零件編號和備註信息。  整體規模與統計：檔案中共有 15 項零件資料，所有零件的備註信息都是 
+[compress_node] 觸發壓縮：1 輪 / 16882 字
+[compress_node] 壓縮完成，38 條舊訊息已摘要化
+  [03_Key_Part_List] Q8 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 根據提供的 Excel 檔案，Gyro sensor 的品牌和型號是：  * 品牌：Bosch * 型號：BMI270  來源位置：Sheet：工作表1，儲存格位置：C9、D9
+[compress_node] 觸發壓縮：1 輪 / 17902 字
+[compress_node] 壓縮完成，43 條舊訊息已摘要化
+  [03_Key_Part_List] Q9 ans=❌ ret=✅ tools=['read_excel_full']
+      A: 這份檔案的更新日期是 2025 年 10 月 8 日。
+[compress_node] 觸發壓縮：1 輪 / 18746 字
+[compress_node] 壓縮完成，48 條舊訊息已摘要化
+  [03_Key_Part_List] Q10 ans=✅ ret=✅ tools=['read_file']
+      A: 根據提供的 Excel 檔案，EEPROM 的品牌是 ST。  來源位置：Sheet：工作表1，儲存格位置：C7
+
+--- 03_Key_Part_List ---
+  自動判分答對：5/6 = 83%
+  檢索正確：10/10
+  使用 query_excel 的題數：0
+  人工複核題：['Q5', 'Q6', 'Q7']
+
+========================================================================
+跑題庫：04_Lessons_Learned
+========================================================================
+  [04_Lessons_Learned] Q1 ans=— ret=✅ tools=['search_filename']
+      A: 有。  找到 1 個檔案： 1. [Hibiscus2] Lessons learn for Hibiscus 2 project start.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+  [04_Lessons_Learned] SEL ans=— ret=✅ tools=['read_excel_full']
+      A: 找到1個檔案。  編號1：Lessons learn for Hibiscus 2 project start.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+  [04_Lessons_Learned] Q2 ans=❌ ret=✅ tools=['read_file']
+      A: 這份檔案裡，Type 是 EE 的項目有 5 筆。  來源位置：Sheet：Hibiscus 2，儲存格位置：D6、D7、D10、D13、D14
+[compress_node] 觸發壓縮：3 輪 / 10707 字
+[compress_node] 壓縮完成，15 條舊訊息已摘要化
+  [04_Lessons_Learned] Q3 ans=❌ ret=✅ tools=['read_file']
+      A: 這份檔案的主題與用途是記錄 Hibiscus 專案中的風險與問題，包含了各種部門（如 EE、ME、Optical 等）的問題描述、原因分析、因應策略與計畫。檔案中共有 25 筆資料，涵蓋了各種問題，如系統不穩定、熱量過高、感光元件過熱等。  整體規模與統計方面，檔案中共有 25 筆資料，狀態分布如下
+[compress_node] 觸發壓縮：1 輪 / 13209 字
+[compress_node] 壓縮完成，20 條舊訊息已摘要化
+  [04_Lessons_Learned] Q4 ans=✅ ret=✅ tools=['read_file']
+      A: HDMI Certificate 的 root cause 跟建議的 Solution 分別是：  *   Root cause：No clear requirement in CRS *   Solution：Request to define in CRS  來源位置：Sheet：Hibiscu
+[compress_node] 觸發壓縮：1 輪 / 17327 字
+[compress_node] 壓縮完成，25 條舊訊息已摘要化
+  [04_Lessons_Learned] Q5 ans=✅ ret=✅ tools=['read_file']
+      A: 針對 HDMI 議題，在 Hibiscus 2 專案裡實際採取了以下 Actions：  1. covered HDMI in RFQ 2. planned in budget (5萬美?) 3. clarificatio/approval in RC  來源位置：Sheet：Hibiscus 2，
+[compress_node] 觸發壓縮：1 輪 / 19571 字
+[compress_node] 壓縮完成，30 條舊訊息已摘要化
+  [04_Lessons_Learned] Q6 ans=❌ ret=✅ tools=['query_excel']
+      A: 資料中未找到。
+[compress_node] 觸發壓縮：1 輪 / 20364 字
+[compress_node] 壓縮完成，35 條舊訊息已摘要化
+  [04_Lessons_Learned] Q7 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 找到 1 個檔案。  1. Lessons learn for Hibiscus 2 project start.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+[compress_node] 觸發壓縮：1 輪 / 22136 字
+[compress_node] 壓縮完成，40 條舊訊息已摘要化
+  [04_Lessons_Learned] Q8 ans=✅ ret=✅ tools=['read_file']
+      A: 根據提供的 Excel 記錄，Type 為 "ME" 的項目最多，大致是與「HDMI 議題」相關的問題，包括：  * HDMI Certificate * Did not reserve resource for HDMI * No clear requirement in CRS * Reques
+[compress_node] 觸發壓縮：1 輪 / 26230 字
+[compress_node] 壓縮完成，45 條舊訊息已摘要化
+  [04_Lessons_Learned] Q9 ans=✅ ret=✅ tools=['read_file']
+      A: 是的，這份檔案除了「Hibiscus 2」這個 Sheet 之外，還有其他 Sheet。根據檔案 Lessons learn for Hibiscus 2 project start.xlsx 的內容，檔案中還有其他兩個 Sheet：Sheet1 和 Raw data。  以下是檔案的 Sheet 
+[compress_node] 觸發壓縮：1 輪 / 30174 字
+[compress_node] 壓縮完成，50 條舊訊息已摘要化
+  [04_Lessons_Learned] Q10 ans=❌ ret=✅ tools=['read_excel_full']
+      A: 這份檔案的主題是「Hibiscus 專案的風險評估與因應策略」（Risk Assessment and Mitigation Strategies）。檔案包含 28 筆資料，涵蓋各個部門（EE、ME、Optical、Software 等）的風險評估與因應策略。  整體規模與統計：  * 資料筆數：2
+
+--- 04_Lessons_Learned ---
+  自動判分答對：2/5 = 40%
+  檢索正確：10/10
+  使用 query_excel 的題數：1
+  人工複核題：['Q5', 'Q7', 'Q8', 'Q10']
+
+========================================================================
+跑題庫：05_Sample_Allocation
+========================================================================
+  [05_Sample_Allocation] Q1 ans=— ret=✅ tools=['search_filename']
+      A: 有。  找到 3 個檔案： 1. [Hibiscus2] Sample alloaction-Hibiscus 2.xlsx 2. [Hibiscus2] Sample quantity_ Hibiscus 2_20251121.xlsx 3. [Hibiscus2] Sample quantity
+  [05_Sample_Allocation] SEL ans=— ret=✅ tools=['read_excel_full']
+      A: 找到1個檔案：  1. Sample alloaction-Hibiscus 2.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+  [05_Sample_Allocation] Q2 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 找到 1 個檔案。  1. Sample alloaction-Hibiscus 2.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+  [05_Sample_Allocation] Q3 ans=✅ ret=✅ tools=['read_file']
+      A: 資料中未找到 CTN #1（NDS-5804-F360）的 Description。
+[compress_node] 觸發壓縮：4 輪 / 9014 字
+[compress_node] 壓縮完成，20 條舊訊息已摘要化
+  [05_Sample_Allocation] Q4 ans=❌ ret=✅ tools=['read_file']
+      A: 記錄 6（Sheet：Sample Allocation，命中位置：F34，命中關鍵字：nds-5804-f360）   CTN                  (E34) = NDS-5804-F360   #                    (D34) = A   NUE (PCBA) 
+[compress_node] 觸發壓縮：1 輪 / 12536 字
+[compress_node] 壓縮完成，25 條舊訊息已摘要化
+  [05_Sample_Allocation] Q5 ans=❌ ret=✅ tools=['read_file']
+      A: 根據提供的資料，Simon 負責的 NUE 測試包括：  * CTN A（NDS-5804-F360）的 NUE (PCBA) 測試  資料中未找到 Simon 負責其他 CTN（例如 #2 NDS-5804-F360LE）的 NUE 測試的記錄。  來源位置：Sheet：Sample Alloca
+[compress_node] 觸發壓縮：1 輪 / 16232 字
+[compress_node] 壓縮完成，30 條舊訊息已摘要化
+  [05_Sample_Allocation] Q6 ans=✅ ret=✅ tools=['read_file']
+      A: Taipei 的聯絡人是 Edward Chang +886(2)7734-9577。  來源位置：Sheet：ShippingAddresses，儲存格位置：D3
+[compress_node] 觸發壓縮：1 輪 / 17722 字
+[compress_node] 壓縮完成，34 條舊訊息已摘要化
+  [05_Sample_Allocation] Q7 ans=✅ ret=✅ tools=['read_excel_full']
+      A: 找到 1 個檔案。  檔案名稱： 1. Sample alloaction-Hibiscus 2.xlsx  您要查看哪一個檔案的詳細內容？請告訴我編號。
+[compress_node] 觸發壓縮：1 輪 / 18968 字
+[compress_node] 壓縮完成，39 條舊訊息已摘要化
+  [05_Sample_Allocation] Q8 ans=✅ ret=✅ tools=['read_excel_full', 'read_excel_full']
+      A: 根據提供的資料，檔案的主題與用途是 Hibiscus2 專案的樣本分配與 ShippingAddresses。  整體規模與統計：檔案包含 5 個 Sheet，分別是 Sample Allocation、ShippingAddresses、Risk assessment、Team Roster 和 
+[compress_node] 觸發壓縮：1 輪 / 21320 字
+[compress_node] 壓縮完成，46 條舊訊息已摘要化
+  [05_Sample_Allocation] Q9 ans=✅ ret=✅ tools=['read_file']
+      A: 檔案中的 CTN Sheet 跟 Sample Allocation 裡用的 CTN 編號不是同一套。CTN Sheet 大約記錄了以下內容：  * CTN 編號 * 產品名稱 * 產品描述 * 數量 * 單位成本 * 總成本  以下為部分摘要：  記錄 1（Sheet：CTN，命中位置：A1，命中
+[compress_node] 觸發壓縮：1 輪 / 25402 字
+[compress_node] 壓縮完成，51 條舊訊息已摘要化
+  [05_Sample_Allocation] Q10 ans=✅ ret=✅ tools=['query_excel']
+      A: 整體來說，Hibiscus2 目前規劃的 A sample 跟 D sample 數量，哪一個比較多？  資料中未找到。
+
+--- 05_Sample_Allocation ---
+  自動判分答對：2/3 = 67%
+  檢索正確：10/10
+  使用 query_excel 的題數：1
+  人工複核題：['Q2', 'Q5', 'Q7', 'Q8', 'Q9', 'Q10']
+
+
+########################################################################
+# 廣度總表（4 套）
+########################################################################
+  02_OPL                   自動答對 0/5  檢索 7/10  query_excel 0 次
+  03_Key_Part_List         自動答對 5/6  檢索 10/10  query_excel 0 次
+  04_Lessons_Learned       自動答對 2/5  檢索 10/10  query_excel 1 次
+  05_Sample_Allocation     自動答對 2/3  檢索 10/10  query_excel 1 次
+
+  合計：自動答對 9/19 = 47%；檢索 37/40；query_excel 共用 2 次

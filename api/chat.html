@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel 智能問答</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 頂部標題 */
+  header {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 { font-size: 16px; font-weight: 600; }
+  header .session { font-size: 12px; color: #aaa; }
+  #resetBtn {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  #resetBtn:hover { background: #c0392b; }
+  #graphBtn {
+    background: #4a90e2;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  #graphBtn:hover { background: #357abd; }
+
+  /* 主區域 */
+  .main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    gap: 0;
+    min-width: 0;
+  }
+
+  /* 對話區 */
+  #chatBox {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  #messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 訊息氣泡 */
+  .msg {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    line-height: 1.6;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: #4a90e2;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.ai {
+    align-self: flex-start;
+    background: #fff;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .msg.ai.follow_up { border-left: 3px solid #f39c12; }
+  .msg.ai.not_found { border-left: 3px solid #e74c3c; }
+  .msg.ai.answer    { border-left: 3px solid #27ae60; }
+
+  /* 標籤 */
+  .msg-label {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+  .msg.user .msg-label { text-align: right; color: #b8d4f5; }
+
+  /* 工具呼叫展開 */
+  .tool-trace {
+    align-self: flex-start;
+    max-width: 75%;
+    font-size: 12px;
+  }
+  .tool-trace summary {
+    cursor: pointer;
+    color: #888;
+    padding: 4px 8px;
+    background: #f8f8f8;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    list-style: none;
+  }
+  .tool-trace summary:hover { background: #eee; }
+  .tool-trace-body {
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-top: 4px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tool-step {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .tool-badge {
+    background: #4a90e2;
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tool-thought { color: #555; font-size: 12px; }
+
+  /* 來源 */
+  .sources {
+    align-self: flex-start;
+    max-width: 75%;
+    margin-top: -6px;
+  }
+  .source-item {
+    font-size: 11px;
+    color: #888;
+    background: #f0f7ff;
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin-bottom: 3px;
+    border-left: 2px solid #4a90e2;
+  }
+
+  /* 輸入區 */
+  #inputArea {
+    padding: 14px 16px;
+    background: #fff;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  #userInput {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    resize: none;
+    outline: none;
+    max-height: 120px;
+    line-height: 1.5;
+  }
+  #userInput:focus { border-color: #4a90e2; }
+  #sendBtn {
+    background: #4a90e2;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  #sendBtn:hover { background: #357abd; }
+  #sendBtn:disabled { background: #aaa; cursor: not-allowed; }
+
+  /* 即時步驟卡片 */
+  .step-card {
+    align-self: flex-start;
+    max-width: 80%;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .step-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f4f6f9;
+    border-bottom: 1px solid #e8eaed;
+  }
+  .step-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #c0d4f0;
+    border-top-color: #4a90e2;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+  .step-done-icon {
+    width: 14px;
+    height: 14px;
+    color: #27ae60;
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .step-label { font-weight: 600; color: #333; }
+  .step-status { color: #888; font-size: 12px; }
+  .step-body {
+    padding: 7px 12px;
+    color: #555;
+    line-height: 1.5;
+    font-size: 12px;
+  }
+  .step-thought {
+    color: #7a6a3a;
+    font-style: italic;
+    background: #fffbf0;
+    padding: 5px 10px;
+    border-left: 3px solid #f0c060;
+    margin-bottom: 4px;
+    border-radius: 0 4px 4px 0;
+  }
+  .step-summary { color: #444; }
+
+  /* 載入中（思考階段）*/
+  .loading {
+    align-self: flex-start;
+    color: #aaa;
+    font-size: 13px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .loading::after {
+    content: '';
+    animation: dots 1.2s infinite;
+  }
+  @keyframes dots {
+    0%   { content: ''; }
+    33%  { content: '.'; }
+    66%  { content: '..'; }
+    100% { content: '...'; }
+  }
+
+  /* 右側面板（log） */
+  #logPanel {
+    width: clamp(420px, 32vw, 720px);
+    min-width: 340px;
+    max-width: 55vw;
+    background: #12121f;
+    color: #ccc;
+    font-size: 11px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    overflow: auto;
+    resize: horizontal;
+    padding: 12px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid #2a2a40;
+    box-shadow: inset 1px 0 0 rgba(255,255,255,0.03);
+  }
+  #logPanel .log-title {
+    color: #666;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #2a2a40;
+    padding-bottom: 6px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    background: #12121f;
+    z-index: 1;
+  }
+  .log-sep {
+    color: #333;
+    font-size: 10px;
+    text-align: center;
+    padding: 6px 0 4px;
+    border-top: 1px solid #2a2a40;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+  .log-entry {
+    border-left: 2px solid #333;
+    padding: 7px 0 7px 10px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.015);
+    border-radius: 6px;
+  }
+  .log-entry.compress { border-color: #888; }
+  .log-entry.think  { border-color: #b8860b; }
+  .log-entry.tool   { border-color: #4a90e2; }
+  .log-entry.result { border-color: #3a9a60; }
+  .log-entry.eval   { border-color: #4a9ab8; }
+  .log-entry.done   { border-color: #27ae60; }
+  .log-entry.error  { border-color: #e07060; }
+  .log-entry.sep-entry { border-color: #444; }
+
+  .log-badge {
+    display: inline-block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+  .log-badge.compress { background: #1f1f1f; color: #999; }
+  .log-badge.think  { background: #332800; color: #f0c060; }
+  .log-badge.tool   { background: #1a2a40; color: #70b0f0; }
+  .log-badge.result { background: #0d2018; color: #6ec898; }
+  .log-badge.eval   { background: #0d2030; color: #60c0f0; }
+  .log-badge.done   { background: #0d2a18; color: #40d878; }
+  .log-badge.error  { background: #2a1010; color: #e08070; }
+
+  .log-main {
+    color: #ddd;
+    font-size: 12px;
+    word-break: break-word;
+    white-space: pre-wrap;
+    line-height: 1.65;
+  }
+  .log-detail {
+    color: #888;
+    font-size: 11px;
+    margin-top: 3px;
+    word-break: break-word;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    padding-left: 2px;
+    border-left: 1px solid #2a2a40;
+    max-height: 220px;
+    overflow: auto;
+  }
+  .log-detail .hl { color: #a0c8e8; }
+  .log-collapsible {
+    margin-top: 6px;
+  }
+  .log-collapsible-summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .log-collapsible-summary::-webkit-details-marker { display: none; }
+  .log-collapsible-actions {
+    margin-top: 5px;
+    margin-bottom: 4px;
+  }
+  .log-copy-btn {
+    background: #1f2530;
+    color: #cfe5ff;
+    border: 1px solid #2e3c52;
+    border-radius: 4px;
+    font-size: 10px;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+  .log-copy-btn:hover { background: #263241; }
+  .log-collapsible-body {
+    margin-top: 5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 10px;
+    color: #a7a7b7;
+    line-height: 1.55;
+    border-left: 1px solid #2a2a40;
+    padding-left: 8px;
+    max-height: 260px;
+    overflow: auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Excel 智能問答系統</h1>
+  <div style="display:flex;align-items:center;gap:16px">
+    <span class="session" id="sessionLabel"></span>
+    <button id="graphBtn">流程圖</button>
+    <button id="resetBtn">重新對話</button>
+  </div>
+</header>
+
+<div class="main">
+  <!-- 對話區 -->
+  <div id="chatBox">
+    <div id="messages">
+      <div class="msg ai answer">
+        <div class="msg-label">系統</div>
+        您好！我可以幫您搜尋 Excel 文件中的資訊。<br>
+        請直接輸入您的問題，例如：<br>
+        • Larnaca Risk Management 哪些風險是 Closed？<br>
+        • Deneb 2023年11月的 R&D 預算是多少？<br>
+        • Hibiscus 2 有幾個 Open Risk？
+      </div>
+    </div>
+    <div id="inputArea">
+      <textarea id="userInput" rows="1" placeholder="輸入問題... (Enter 送出，Shift+Enter 換行)"></textarea>
+      <button id="sendBtn">送出</button>
+    </div>
+  </div>
+
+  <!-- 右側 Log -->
+  <div id="logPanel">
+    <div class="log-title">Agent 執行 Log</div>
+  </div>
+</div>
+
+<script src="/excel-serch/static/agent-log.js"></script>
+<script>
+  const sessionId = 'session_' + Math.random().toString(36).slice(2, 8)
+  document.getElementById('sessionLabel').textContent = 'Session: ' + sessionId
+
+  const messages  = document.getElementById('messages')
+  const userInput = document.getElementById('userInput')
+  const sendBtn   = document.getElementById('sendBtn')
+  const logPanel  = document.getElementById('logPanel')
+
+  // 跨分頁廣播：讓 /graph 頁面能即時收到同一個 session 的 agent 事件
+  const agentChannel = new BroadcastChannel('excel_serch_agent_events')
+
+  document.getElementById('graphBtn').addEventListener('click', () => {
+    window.open('/excel-serch/graph?session=' + sessionId, '_blank')
+  })
+
+  userInput.addEventListener('input', () => {
+    userInput.style.height = 'auto'
+    userInput.style.height = Math.min(userInput.scrollHeight, 120) + 'px'
+  })
+  userInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage() }
+  })
+  sendBtn.addEventListener('click', sendMessage)
+
+  document.getElementById('resetBtn').addEventListener('click', async () => {
+    await fetch('/excel-serch/api/reset', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ session_id: sessionId })
+    })
+    messages.innerHTML = ''
+    logPanel.innerHTML = '<div class="log-title">Agent 執行 Log</div>'
+    addLogEntry(logPanel, 'think', '對話已重置')
+    addMessage('ai', 'answer', '對話已重置，請輸入新問題。')
+  })
+
+  // ─── 送出訊息（串流版） ───────────────────────────────
+  async function sendMessage() {
+    const text = userInput.value.trim()
+    if (!text) return
+
+    addMessage('user', '', text)
+    userInput.value = ''
+    userInput.style.height = 'auto'
+    sendBtn.disabled = true
+
+    addLogSep(logPanel, '新問題')
+    addLogEntry(logPanel, 'think', '用戶：' + text)
+
+    // 目前正在顯示的步驟卡片（隨串流更新）
+    let currentCard = null
+
+    try {
+      const res = await fetch('/excel-serch/api/chat/stream', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ session_id: sessionId, message: text })
+      })
+
+      const reader  = res.body.getReader()
+      const decoder = new TextDecoder()
+      let   buf     = ''
+
+      while (true) {
+        const { value, done } = await reader.read()
+        if (done) break
+        buf += decoder.decode(value, { stream: true })
+
+        // 解析 SSE：每個事件以 \n\n 結尾
+        const parts = buf.split('\n\n')
+        buf = parts.pop()   // 最後一段可能不完整，留下來繼續拼接
+
+        for (const part of parts) {
+          const line = part.trim()
+          if (!line.startsWith('data:')) continue
+          let evt
+          try { evt = JSON.parse(line.slice(5).trim()) } catch { continue }
+          handleEvent(evt)
+        }
+      }
+
+      // 移除最後仍在轉的卡片（如果串流中斷）
+      if (currentCard) { currentCard.remove(); currentCard = null }
+
+    } catch (err) {
+      if (currentCard) { currentCard.remove(); currentCard = null }
+      addMessage('ai', 'not_found', '系統發生錯誤，請稍後再試。\n' + err.message)
+      addLogEntry(logPanel, 'error', '系統錯誤', err.message)
+    }
+
+    sendBtn.disabled = false
+    userInput.focus()
+
+    // ── 事件分派 ──────────────────────────────────────
+    function handleEvent(evt) {
+      // 廣播給 /graph 流程圖頁面（若有開啟）
+      agentChannel.postMessage({ session_id: sessionId, evt })
+
+      switch (evt.event) {
+
+        case 'compressing':
+          addLogEntry(logPanel, 'compress', '檢查對話長度…')
+          break
+
+        case 'clarifying':
+          addLogEntry(logPanel, 'eval', '評估問題中…')
+          break
+
+        case 'clarified': {
+          const detail = []
+          if (evt.search_target) detail.push(`搜尋目標：${evt.search_target}`)
+          if (evt.project)       detail.push(`專案：${evt.project}`)
+          addLogEntry(logPanel, 'eval', '問題明確，開始搜索', detail.length ? detail.join('\n') : null)
+          break
+        }
+
+        case 'thinking': {
+          if (currentCard) currentCard.remove()
+          currentCard = createStepCard('💭', '思考中…', '', null, true)
+          messages.appendChild(currentCard)
+          scrollBottom()
+          const promptDetail = evt.prompt
+            ? makeCollapsible(
+                `完整 Prompt（${evt.prompt.length} 字，${evt.prompt.split('\n\n').length} 段訊息）`,
+                evt.prompt, '#a0c8e8')
+            : null
+          addLogEntry(logPanel, 'think', '思考中…', promptDetail)
+          break
+        }
+
+        case 'thought':
+          // evt: action, label, args
+          if (currentCard) currentCard.remove()
+          currentCard = createStepCard(
+            '💭', `準備：${evt.label}`,
+            _argsToText(evt.args),
+            null, true
+          )
+          messages.appendChild(currentCard)
+          scrollBottom()
+          addLogEntry(logPanel, 'think', `→ ${evt.label}`, _formatArgs(evt.args))
+          break
+
+        case 'tool_start':
+          // spinner 已由 thought 建立，這裡只需確保卡片存在
+          if (!currentCard) {
+            currentCard = createStepCard('⚡', '執行工具…', '', null, true)
+            messages.appendChild(currentCard)
+            scrollBottom()
+          }
+          break
+
+        case 'tool_done': {
+          // evt: action, label, summary, full_content
+          if (currentCard) {
+            updateStepCard(currentCard, evt.summary, false)
+          }
+          const summaryText = evt.summary ? evt.summary.slice(0, 400) : '（無結果）'
+          const fullDetail = evt.full_content && evt.full_content.length > (evt.summary || '').length
+            ? summaryText + makeCollapsible(
+                `完整工具結果（${evt.full_content.length} 字）`,
+                evt.full_content, '#6ec898')
+            : summaryText
+          addLogEntry(logPanel, 'result', evt.label, fullDetail)
+          currentCard = null
+          break
+        }
+
+        case 'reflecting':
+          if (currentCard) currentCard.remove()
+          currentCard = createStepCard('🤔', '評估資料…', '判斷目前資料是否足夠…', null, true)
+          messages.appendChild(currentCard)
+          scrollBottom()
+          break
+
+        case 'reflect': {
+          // evt: status, confidence, what_found, missing
+          const statusLabel = _STATUS_LABEL[evt.status] || evt.status
+          const conf = Math.round((evt.confidence || 0) * 100)
+          if (currentCard) {
+            updateStepCard(currentCard, `${statusLabel}（信心 ${conf}%）`, false)
+            currentCard = null
+          }
+          // 組合 detail：找到 + 缺少，都顯示
+          const evalDetails = []
+          if (evt.what_found) evalDetails.push(`找到：${evt.what_found}`)
+          if (evt.missing)    evalDetails.push(`仍缺：${evt.missing}`)
+          addLogEntry(logPanel, 'eval',
+            `${statusLabel}  ${conf}%`,
+            evalDetails.length ? evalDetails.join('\n') : null
+          )
+          break
+        }
+
+        case 'answering':
+          if (currentCard) currentCard.remove()
+          currentCard = createStepCard('✍️', '生成回答中…', '', null, true)
+          messages.appendChild(currentCard)
+          scrollBottom()
+          addLogEntry(logPanel, 'think', '生成最終回答中…')
+          break
+
+        case 'done': {
+          // evt: type, content, sources, tool_calls
+          if (currentCard) { currentCard.remove(); currentCard = null }
+          addMessage('ai', evt.type, evt.content)
+          if (evt.sources && evt.sources.length > 0) {
+            addSources(evt.sources)
+          }
+          // 完成 log：顯示總工具呼叫次數 + 來源
+          const tcCount = evt.tool_calls ? evt.tool_calls.length : 0
+          const srcCount = evt.sources ? evt.sources.length : 0
+          const typeLabel = evt.type === 'answer' ? '回答完成' : '追問用戶'
+          addLogEntry(logPanel, 'done', typeLabel,
+            `工具呼叫 ${tcCount} 次｜來源 ${srcCount} 個` +
+            (evt.sources && evt.sources.length
+              ? '\n' + evt.sources.map(s => `  ${s.file_name}`).join('\n')
+              : '')
+          )
+          break
+        }
+      }
+    }
+  }
+
+  // ─── UI 工具函式 ────────────────────────────────────
+  function createStepCard(icon, label, body, summary, spinning) {
+    const card = document.createElement('div')
+    card.className = 'step-card'
+
+    const header = document.createElement('div')
+    header.className = 'step-card-header'
+
+    const spinnerEl = document.createElement('div')
+    spinnerEl.className = spinning ? 'step-spinner' : 'step-done-icon'
+    if (!spinning) spinnerEl.textContent = '✓'
+
+    const labelEl = document.createElement('span')
+    labelEl.className = 'step-label'
+    labelEl.textContent = icon + ' ' + label
+
+    header.appendChild(spinnerEl)
+    header.appendChild(labelEl)
+    card.appendChild(header)
+
+    if (body) {
+      const bodyEl = document.createElement('div')
+      bodyEl.className = 'step-body'
+      const thoughtEl = document.createElement('div')
+      thoughtEl.className = 'step-thought'
+      thoughtEl.textContent = body
+      bodyEl.appendChild(thoughtEl)
+      if (summary) {
+        const sumEl = document.createElement('div')
+        sumEl.className = 'step-summary'
+        sumEl.textContent = summary
+        bodyEl.appendChild(sumEl)
+      }
+      card.appendChild(bodyEl)
+    }
+
+    return card
+  }
+
+  function updateStepCard(card, newSummary, spinning) {
+    const spinner = card.querySelector('.step-spinner, .step-done-icon')
+    if (spinner) {
+      spinner.className = spinning ? 'step-spinner' : 'step-done-icon'
+      if (!spinning) spinner.textContent = '✓'
+    }
+    let bodyEl = card.querySelector('.step-body')
+    if (!bodyEl) {
+      bodyEl = document.createElement('div')
+      bodyEl.className = 'step-body'
+      card.appendChild(bodyEl)
+    }
+    let sumEl = bodyEl.querySelector('.step-summary')
+    if (!sumEl) {
+      sumEl = document.createElement('div')
+      sumEl.className = 'step-summary'
+      bodyEl.appendChild(sumEl)
+    }
+    sumEl.textContent = newSummary
+    scrollBottom()
+  }
+
+  function _argsToText(args) {
+    if (!args) return ''
+    const parts = []
+    if (args.query)    parts.push('搜尋：' + args.query)
+    if (args.keywords) parts.push('關鍵字：' + (Array.isArray(args.keywords) ? args.keywords.join('、') : args.keywords))
+    if (args.file_path) parts.push('檔案：' + args.file_path.split('/').pop())
+    if (args.project)  parts.push('專案：' + args.project)
+    return parts.join('　') || JSON.stringify(args).slice(0, 80)
+  }
+
+  function addMessage(role, type, content) {
+    const div = document.createElement('div')
+    div.className = `msg ${role} ${type}`
+    const label = document.createElement('div')
+    label.className = 'msg-label'
+    label.textContent = role === 'user' ? '您' : (
+      type === 'follow_up' ? '🔄 AI 追問' :
+      type === 'not_found' ? '❌ AI' : '✅ AI'
+    )
+    div.appendChild(label)
+    div.appendChild(document.createTextNode(content))
+    messages.appendChild(div)
+    scrollBottom()
+  }
+
+  function addSources(sources) {
+    const div = document.createElement('div')
+    div.className = 'sources'
+    const unique = [], seen = new Set()
+    sources.forEach(s => {
+      const key = `${s.file_name}>${s.sheet}>${s.location}`
+      if (!seen.has(key)) { seen.add(key); unique.push(s) }
+    })
+    unique.slice(0, 5).forEach(s => {
+      const item = document.createElement('div')
+      item.className = 'source-item'
+      let text = `📄 ${s.file_name}`
+      if (s.sheet) text += ` › ${s.sheet}`
+      if (s.location) text += ` › ${s.location}`
+      if (s.value !== undefined && s.value !== null) text += ` = ${s.value}`
+      item.textContent = text
+      div.appendChild(item)
+    })
+    messages.appendChild(div)
+    scrollBottom()
+  }
+
+  function scrollBottom() {
+    messages.scrollTop = messages.scrollHeight
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/home/chchting/anaconda3/lib/python3.9/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+======================================================================
+S1: Hibiscus2 有沒有「經驗教訓」（Lessons Learned）相關的文件？
+NOTE: 找檔案
+======================================================================
+[answer] —  keywords=None
+[tools]  [('search_filename', ['query', 'project'])]
+[content]
+有。
+
+找到 1 個檔案：
+1. [Hibiscus2] Lessons learn for Hibiscus 2 project start.xlsx
+
+您要查看哪一個檔案的詳細內容？請告訴我編號。
+
+======================================================================
+S2: 就是那個 Lessons learn for Hibiscus 2 的檔案，幫我讀一下
+NOTE: 鎖定檔案
+======================================================================
+[answer] —  keywords=None
+[tools]  [('read_excel_full', ['file_path'])]
+[content]
+找到1個檔案：
+1. Lessons learn for Hibiscus 2 project start.xlsx
+
+您要查看哪一個檔案的詳細內容？請告訴我編號。
+
+======================================================================
+Q1: 這份檔案裡，Type 是 EE 的項目有幾筆？
+NOTE: 原測試失敗：query_excel 找不到 Type 欄
+======================================================================
+[answer] ❌ FAIL  keywords=['3', 'EE']
+[tools]  [('query_excel', ['file_path', 'sheet_name', 'filters', 'aggregate'])]
+[content]
+資料中未找到。
+
+======================================================================
+Q3: 關於 HDMI Certificate 這個議題，root cause 跟建議的 Solution 分別是什麼？
+NOTE: 原測試通過，驗證不退步
+======================================================================
+[answer] ✅ PASS  keywords=['No clear requirement', 'CRS']
+[tools]  [('read_file', ['file_path', 'keywords'])]
+[content]
+HDMI Certificate 的 root cause 是「No clear requirement in CRS」，建議的 Solution 是「Request to define in CRS」。
+
+來源位置：Hibiscus 2 Sheet，儲存格位置：G5、E6
+[compress_node] 觸發壓縮：4 輪 / 10476 字
+[compress_node] 壓縮完成，20 條舊訊息已摘要化
+
+======================================================================
+Q5: Sub-Type 為 DDR 的項目有幾筆？分別是什麼問題？
+NOTE: 原測試失敗：query_excel 找不到 Sub-Type 欄
+======================================================================
+[answer] ❌ FAIL  keywords=['2', 'DDR']
+[tools]  [('query_excel', ['file_path', 'sheet_name', 'filters', 'select'])]
+[content]
+資料中未找到。
+[compress_node] 觸發壓縮：1 輪 / 11508 字
+[compress_node] 壓縮完成，25 條舊訊息已摘要化
+
+======================================================================
+Q7: 摘要中提到 Type 為 ME 的項目最多，它們大致是什麼類型的問題？
+NOTE: 原測試失敗：query_excel 找不到 Type 欄
+======================================================================
+[answer] ✅ PASS  keywords=['ME']
+[tools]  [('query_excel', ['file_path', 'sheet_name', 'filters', 'select']), ('read_excel_full', ['file_path']), ('read_excel_full', ['sheet_name', 'file_path'])]
+[content]
+根據檔案 Lessons learn for Hibiscus 2 project start.xlsx 的 Hibiscus 2 Sheet，Type 為 ME 的項目大致是什麼類型的問題？
+
+這份檔案的主題與用途是 Hibiscus 2 專案的教訓總結，主要記錄了專案中遇到的問題、原因和解決方案。整體規模為 31 列 x 15 欄，非空白 cells 數為 206。
+
+根據表頭欄位，檔案中記錄了各種問題的 Type、Sub-Type、Issue、root cause 和 Solution。其中，Type 為 ME 的項目最多。
+
+以下是 Type 為 ME 的項目列表：
+
+* R5: A=Applicability; B=#; C=Project; D=Type; E=Sub-Type; F=Issue; G=root cause; H=Solution
+* R6: D=ME; E=; F=HDMI Certificate; G=No clear requirement in CRS; H=Request to define in CRS
+
+根據這些內容，Type 為 ME 的項目大致是與硬體相關的問題，例如 HDMI Certificate 的問題。
